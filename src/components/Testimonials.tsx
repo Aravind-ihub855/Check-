@@ -29,11 +29,11 @@ const testimonials = [
  */
 const Testimonials: React.FC<{ id?: string }> = ({ id }) => {
   return (
-    <section id={id} className="py-16 md:py-24 bg-white">
+    <section id={id} className="py-16 md:py-24 bg-white dark:bg-slate-900 scroll-mt-nav">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Trusted by world-class teams</h2>
-          <p className="text-slate-600">See how FlowSync is changing the way companies work.</p>
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">Trusted by world-class teams</h2>
+          <p className="text-slate-600 dark:text-slate-400">See how FlowSync is changing the way companies work.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -44,21 +44,24 @@ const Testimonials: React.FC<{ id?: string }> = ({ id }) => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.1 }}
-              className="bg-slate-50 border border-slate-100 rounded-2xl p-8 flex flex-col"
+              className="bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700 rounded-2xl p-8 flex flex-col"
             >
-              <Quote className="w-8 h-8 text-indigo-200 mb-6" />
-              <p className="text-slate-700 italic leading-relaxed mb-8 flex-1">
+              <Quote className="w-8 h-8 text-indigo-200 dark:text-indigo-500/40 mb-6" aria-hidden="true" />
+              <p className="text-slate-700 dark:text-slate-300 italic leading-relaxed mb-8 flex-1">
                 "{item.text}"
               </p>
               <div className="flex items-center gap-4">
-                <img 
-                  src={item.image} 
-                  alt={item.author} 
-                  className="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm"
+                <img
+                  src={item.image}
+                  alt={`Portrait of ${item.author}`}
+                  loading="lazy"
+                  width={48}
+                  height={48}
+                  className="w-12 h-12 rounded-full object-cover border-2 border-white dark:border-slate-700 shadow-sm"
                 />
                 <div>
-                  <h4 className="font-semibold text-slate-900 text-sm">{item.author}</h4>
-                  <p className="text-slate-500 text-xs">{item.role}</p>
+                  <h4 className="font-semibold text-slate-900 dark:text-white text-sm">{item.author}</h4>
+                  <p className="text-slate-500 dark:text-slate-400 text-xs">{item.role}</p>
                 </div>
               </div>
             </motion.div>
